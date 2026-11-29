@@ -137,8 +137,9 @@ or any government body.
 
 As of this commit:
 
-- **12 schemes** in the data folder (central and Uttar Pradesh), **20** document types, **51** written design decisions ([`docs/decisions/`](docs/decisions/)).
-- **948 backend tests** (pytest, against a real PostgreSQL; 3 skipped) and **283 frontend tests** (Playwright, including unit tests; 10 skipped). The same checks run on every pull request.
+- **12 schemes** in the data folder (central and Uttar Pradesh), **20** document types, **52** written design decisions ([`docs/decisions/`](docs/decisions/)).
+- **989 backend tests** (pytest, against a real PostgreSQL; 3 skipped) and **289 frontend tests** (Playwright, including unit tests; 10 skipped). The same checks run on every pull request.
+- **2 hand-labelled reference schemes** in [`data/ground_truth/`](data/ground_truth/) (PM-KISAN and IGNWPS, from before they were replaced by reviewed proposals). The accuracy score of the extractor reads only these, so it is never a model scored against its own output ([decision 052](docs/decisions/052-ground-truth-folder.md)).
 
 ## Run it locally
 
