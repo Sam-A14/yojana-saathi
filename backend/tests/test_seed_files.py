@@ -257,7 +257,9 @@ def test_cross_file_checks() -> None:
     scheme = copy.deepcopy(load("schemes_seed/pm-kisan.json"))
     known = {d["code"] for d in load("documents.json")["documents"]}
     scheme["version"]["documents"].append({"code": "made_up_document"})
-    scheme["version"]["documents"].append({"code": "aadhaar_card"})  # already listed
+    # Repeat a paper the file already lists, whichever it is (the committed file may be replaced).
+    repeated = scheme["version"]["documents"][0]["code"]
+    scheme["version"]["documents"].append({"code": repeated})
     scheme["version"]["deadline_start"] = "2027-05-01"
     scheme["version"]["deadline_end"] = "2027-04-01"
 
@@ -265,7 +267,7 @@ def test_cross_file_checks() -> None:
 
     assert any("must equal the file name" in p for p in problems)
     assert any("'made_up_document' is not in documents.json" in p for p in problems)
-    assert any("'aadhaar_card' is listed twice" in p for p in problems)
+    assert any(f"'{repeated}' is listed twice" in p for p in problems)
     assert any("deadline_end is before deadline_start" in p for p in problems)
 
 
