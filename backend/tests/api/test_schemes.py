@@ -3,6 +3,7 @@ from sqlalchemy import update
 from sqlalchemy.orm import Session
 
 from app.db.models import Scheme, SchemeVersion
+from app.db.seed import read_seed_files
 from tests.api.conftest import add_scheme
 
 
@@ -65,8 +66,9 @@ def test_detail_and_list_carry_what_we_did_not_check(client: TestClient, seeded)
 
     listed = {s["slug"]: s for s in client.get("/schemes").json()}
     assert listed["ignoaps"]["not_checked_en"] == detail["not_checked_en"]
-    assert len(listed["pm-kisan"]["not_checked_en"]) == 3
-    assert len(listed["ignwps"]["not_checked_en"]) == 3
+    in_files = {s["slug"]: s["version"] for s in read_seed_files().schemes}
+    for slug in ("pm-kisan", "ignwps"):
+        assert len(listed[slug]["not_checked_en"]) == len(in_files[slug]["not_checked_en"])
 
 
 def test_a_scheme_with_nothing_to_say_has_an_empty_list_and_no_hindi_yet(

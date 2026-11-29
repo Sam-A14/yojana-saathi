@@ -1,30 +1,28 @@
 {
   "$schema": "../scheme.schema.json",
   "labeller_notes": {
-    "example": true,
-    "source_reached": false,
+    "example": false,
     "notes": [
-      "EXAMPLE, VERIFY BEFORE USE. The rules follow the eligibility and exclusion list given by the project owner (Session 3 brief), NOT text read from the official page: pmkisan.gov.in was blocked (HTTP 403) from the build environment.",
-      "Check the amount, the instalments and every exclusion against https://pmkisan.gov.in/ before setting verified_at.",
-      "Eligible = at least one household member owns cultivable land. Each exclusion is its own rule, written as 'no member of the household ...', so the result page can show which one applies and who triggered it.",
-      "Pension rule: a pension of Rs 10,000 a month or more excludes the person unless they were Group D / Multi Tasking Staff. Serving or retired employees other than Group D are excluded whatever their pension.",
-      "DRAFT, NEEDS REVIEW (owner): version.not_checked_en and not_checked_hi were written from the technical not_encoded notes above, in plain words. Check each line against the official source; the Hindi needs a native speaker."
-    ],
-    "not_encoded": [
-      "Institutional landholders: no member field for this.",
-      "The scheme's 'family' is husband, wife and minor children. This file checks the WHOLE household, so in a joint family an adult relative's exclusion (for example income tax paid by an uncle) can wrongly exclude the family. To fix once members can be linked as spouse/child: use 'among': 'applicant_family' on the any_member rules.",
-      "Any cut-off date or other condition on land ownership in the official guidelines.",
-      "Registration and e-KYC steps on the PM-KISAN portal."
+      "Proposed by the LLM extractor (review item 24, model gemini-3.6-flash), checked by Sam-A14 in the pull request that added this file on 2026-11-29. Every rule has a word-for-word source quote, shown in that pull request.",
+      "Reviewed by hand (assistant, against docs/scheme-review-checklist.md). Replaces the hand-labelled example; a copy of the old file is in data/ground_truth/pm-kisan.json (the accuracy score reads it). The six rules the extractor wrote are exactly the old file's six rules.",
+      "SOURCE BLOCKS: data/scheme_sources/pm-kisan.txt has two. Block 1 is the PIB release of 2019 (PRID 1575610): the ONLY source of the rules. Block 2 is the PIB document '23rd Instalment of PM-KISAN', 20 June 2026, added only for the benefit amount. Every rule quote (landholder families; constitutional posts; government officers and employees; pensioners of Rs.10,000 or more; income tax in the last assessment year; registered professionals) is from block 1.",
+      "Source quote (benefit_text_en): Under the scheme, each eligible farmer family receives annual financial assistance of ₹6,000. This is disbursed in three equal instalments of ₹2,000",
+      "benefit_text_en was shortened by hand to the amount and the instalments only (owner's instruction). The extractor's version also said the money goes 'directly into Aadhaar-seeded bank accounts'; that is left out. Left out on purpose too: the 2026 figures about money paid so far, the budget and the share of women.",
+      "DOCUMENTS LEFT EMPTY (owner to decide): the extractor listed land_record and bank_account_aadhaar_linked as required. Block 1 names no paper at all; those two come only from block 2 ('seeding of land records in the PM-KISAN portal', 'link their bank accounts with Aadhaar and complete the e-KYC'), and block 2 is for the benefit amount only. The old example also listed aadhaar_card, which no block mentions. To list the two papers, add land_record and bank_account_aadhaar_linked (both required, applies_to applicant) to version.documents.",
+      "not_checked rewritten by hand. Kept: institutional landholders (block 1, item I). Dropped: the extractor's line about Ministers, MPs, mayors and panchayat chairpersons, because the app does ask about it (holds_constitutional_post: 'minister, MP, MLA, mayor or district panchayat chairperson'). Added: this app checks everyone in the household, which can wrongly exclude a family because of a relative who is not in the farming family (an app limit, not a claim about the scheme; the 2019 text says only 'farmer families in which one or more of its members').",
+      "Not encoded: institutional landholders; who counts as a 'member' of the farmer family (the text does not say). The exemption of Multi Tasking Staff / Class IV / Group D employees is encoded (govt_employee = group_d is not an exclusion).",
+      "official_url is the PIB release, the only page block 1 gives. The scheme's own portal (pmkisan.gov.in) is not in either block, so it is not used; owner may prefer it for 'Open the official website'.",
+      "Hand-written Hindi added (name_hi, benefit_text_hi, not_checked_hi). The amounts match the English.",
+      "NEEDS NATIVE REVIEW (owner): name_hi, benefit_text_hi and not_checked_hi."
     ]
   },
   "slug": "pm-kisan",
-  "name_en": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
-  "name_hi": "प्रधानमंत्री किसान सम्मान निधि (पीएम-किसान)",
+  "name_en": "PM-Kisan Scheme",
+  "name_hi": "पीएम-किसान योजना",
   "level": "central",
   "state": null,
   "category": "farmer",
-  "official_url": "https://pmkisan.gov.in/",
-  "status": "active",
+  "official_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1575610",
   "version": {
     "rules": {
       "all": [
@@ -88,39 +86,21 @@
       ],
       "fixable": []
     },
-    "benefit_text_en": "Example, verify before use: income support of Rs 6,000 a year for farmer families that own cultivable land, paid in three instalments of Rs 2,000 straight into the bank account. Families with an excluded member (for example an income tax payer or a government employee other than Group D) do not qualify.",
-    "benefit_text_hi": "उदाहरण, उपयोग से पहले जाँचें: खेती योग्य भूमि वाले किसान परिवारों को साल में 6,000 रुपये की सहायता, 2,000 रुपये की तीन किस्तों में सीधे बैंक खाते में। जिस परिवार में कोई बाहर रखा गया सदस्य है (जैसे आयकर देने वाला या ग्रुप डी के अलावा सरकारी कर्मचारी) उसे लाभ नहीं मिलता।",
+    "benefit_text_en": "Each eligible farmer family gets ₹6,000 a year, in three equal instalments of ₹2,000.",
+    "benefit_text_hi": "हर पात्र किसान परिवार को साल में ₹6,000 मिलते हैं, ₹2,000 की तीन बराबर किस्तों में।",
     "not_checked_en": [
       "Land held by an institution, such as a trust, company or government body, does not qualify. This app does not ask about it.",
-      "The scheme counts only a husband, wife and their minor children as one family. This app looks at everyone in your household, so a relative’s income tax or government job can wrongly show your family as left out. Ask the office if that applies to you.",
-      "The official rules may have a cut-off date or other conditions about owning the land. This app does not check them."
+      "This app checks everyone you add to your household. If someone living with you is not part of your farming family, their income tax or government job may wrongly show your family as left out. Ask the office if that applies to you."
     ],
     "not_checked_hi": [
       "किसी संस्था (जैसे ट्रस्ट, कंपनी या सरकारी निकाय) के नाम की ज़मीन पर यह लाभ नहीं मिलता। यह ऐप इसके बारे में नहीं पूछता।",
-      "यह योजना सिर्फ़ पति, पत्नी और उनके नाबालिग बच्चों को एक परिवार मानती है। यह ऐप आपके घर के सभी लोगों को देखता है, इसलिए किसी रिश्तेदार का आयकर या सरकारी नौकरी आपके परिवार को ग़लती से बाहर दिखा सकती है। ऐसा हो तो दफ़्तर से पूछें।",
-      "सरकारी नियमों में ज़मीन के मालिकाना हक़ पर कोई आख़िरी तारीख़ या और शर्तें हो सकती हैं। यह ऐप इन्हें नहीं जाँचता।"
+      "यह ऐप आपके घर में जोड़े गए सभी लोगों को देखता है। अगर आपके साथ रहने वाला कोई व्यक्ति आपके किसान परिवार का हिस्सा नहीं है, तो उसका आयकर या सरकारी नौकरी आपके परिवार को ग़लती से बाहर दिखा सकती है। ऐसा हो तो दफ़्तर से पूछें।"
     ],
     "deadline_start": null,
     "deadline_end": null,
-    "source_url": "https://pmkisan.gov.in/",
-    "verified_at": null,
-    "approved_by": "seed-example-unverified",
-    "documents": [
-      {
-        "code": "aadhaar_card",
-        "required": true,
-        "applies_to": "applicant"
-      },
-      {
-        "code": "land_record",
-        "required": true,
-        "applies_to": "applicant"
-      },
-      {
-        "code": "bank_account_aadhaar_linked",
-        "required": true,
-        "applies_to": "applicant"
-      }
-    ]
+    "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1575610",
+    "verified_at": "2026-11-29",
+    "approved_by": "Sam-A14",
+    "documents": []
   }
 }
