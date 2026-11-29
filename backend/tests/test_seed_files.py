@@ -290,8 +290,8 @@ def test_every_scheme_with_technical_notes_also_has_lines_a_family_can_read() ->
     schemes = read_seed_files().schemes
     with_notes = [s for s in schemes if s["labeller_notes"].get("not_encoded")]
     # ignoaps and ayushman-vay-vandana. pm-kisan and ignwps used to have such a list; their
-    # replacements (bump_version) write what is not encoded as lines in labeller_notes.notes instead,
-    # so the check below keeps its teeth for the files that do use the list.
+    # replacements (bump_version) write what is not encoded as lines in labeller_notes.notes
+    # instead, so the check below keeps its teeth for the files that do use the list.
     assert len(with_notes) >= 2
     for scheme in with_notes:
         lines = scheme["version"].get("not_checked_en", [])
