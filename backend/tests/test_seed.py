@@ -64,8 +64,11 @@ def test_first_load_creates_everything(db: Session, data_dir: Path) -> None:
     kisan = scheme(db, "pm-kisan")
     assert kisan.current_version is not None
     assert kisan.current_version.version_no == 1
-    assert kisan.current_version.verified_at is None  # examples must stay unverified
-    assert kisan.current_version.approved_by == "seed-example-unverified"
+    # The loader stores exactly what the file says about verification: a file with no verified_at
+    # (an unchecked example) stays unverified, a reviewed one carries its date and approver.
+    in_file = next(s for s in schemes if s["slug"] == "pm-kisan")["version"]
+    assert (kisan.current_version.verified_at is None) == (in_file["verified_at"] is None)
+    assert kisan.current_version.approved_by == in_file["approved_by"]
     assert kisan.current_version.rules_json["fixable"] == []  # land ownership is not fixable
     assert kisan.name_hi and kisan.level == "central" and kisan.state is None
 
@@ -138,10 +141,12 @@ def test_not_checked_lines_are_stored_and_a_change_adds_a_version(
     load(db, data_dir)
     first = scheme(db, "ignoaps").current_version
     assert first is not None and len(first.not_checked_en) == 2
-    for slug, lines in (("pm-kisan", 3), ("ignwps", 3)):
+    for slug in ("pm-kisan", "ignwps"):
+        lines = next(s for s in committed_schemes(data_dir) if s["slug"] == slug)["version"]
         version = scheme(db, slug).current_version
-        assert version is not None and len(version.not_checked_en) == lines
-        assert version.not_checked_hi is not None and len(version.not_checked_hi) == lines
+        assert version is not None and len(version.not_checked_en) == len(lines["not_checked_en"])
+        assert version.not_checked_hi is not None
+        assert len(version.not_checked_hi) == len(lines["not_checked_en"])
 
     def reword(content: dict[str, Any]) -> None:
         content["version"]["not_checked_en"][0] = "You must be a citizen of India."
@@ -161,6 +166,11 @@ def test_not_checked_lines_are_stored_and_a_change_adds_a_version(
 
 def test_changed_document_list_adds_a_new_version(db: Session, data_dir: Path) -> None:
     load(db, data_dir)
+    listed = len(
+        next(s for s in committed_schemes(data_dir) if s["slug"] == "pm-kisan")["version"][
+            "documents"
+        ]
+    )
 
     def add_document(content: dict[str, Any]) -> None:
         content["version"]["documents"].append({"code": "ration_card", "required": False})
@@ -171,8 +181,8 @@ def test_changed_document_list_adds_a_new_version(db: Session, data_dir: Path) -
 
     kisan = scheme(db, "pm-kisan")
     assert kisan.current_version.version_no == 2  # type: ignore[union-attr]
-    assert len(kisan.current_version.documents) == 4  # type: ignore[union-attr]
-    assert len(kisan.versions[0].documents) == 3
+    assert len(kisan.current_version.documents) == listed + 1  # type: ignore[union-attr]
+    assert len(kisan.versions[0].documents) == listed
 
 
 def test_only_verification_changes_update_in_place(db: Session, data_dir: Path) -> None:
