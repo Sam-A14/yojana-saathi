@@ -115,24 +115,6 @@ and refuses every site until the owner names one ([decision 050](docs/decisions/
 Text is pasted by a person. This is an independent student project and not affiliated with myScheme
 or any government body.
 
-## Data sources and credit
-
-Scheme rules are read by a person from each scheme's public page, mostly on
-[myScheme](https://www.myscheme.gov.in) (the government's scheme portal, run by the Digital India
-Corporation) and the scheme's own official site. Every scheme page in this app says
-**"Source: myScheme (myscheme.gov.in)"** (or the official site) and links to the page the rules
-were read from, and has a button to the official website. The app keeps short summaries and rule
-quotes, not copies of whole pages, and links back so a family can check the original.
-
-myScheme's Copyright Policy says:
-
-> [OWNER: paste the exact line from myScheme's Copyright Policy here. It could not be read when this section was written.]
-
-Nothing is fetched from myScheme automatically: the page-fetching tool is **switched off by default**
-and refuses every site until the owner names one ([decision 050](docs/decisions/050-myscheme-terms.md)).
-Text is pasted by a person. This is an independent student project and not affiliated with myScheme
-or any government body.
-
 ## Numbers
 
 As of this commit:
@@ -173,6 +155,10 @@ and `npm run build` in `frontend/`.
 FastAPI, Pydantic, SQLAlchemy and Alembic on PostgreSQL (Neon); Next.js, TypeScript, Tailwind and
 next-intl (Hindi and English); Gemini for rule extraction behind one swappable wrapper; GitHub
 Actions for CI and for adding schemes; Render (API) and Vercel (web).
+
+## License
+
+Copyright (c) 2026 Samriddhi Srivastava. All rights reserved. Shared for viewing and evaluation only: see [`LICENSE`](LICENSE).
 
 ## More
 
